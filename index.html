@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo — Solución UX/UI (EB1)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior de navegación y contexto (Regla 60-30-10: Secundario Celeste + Acento Negro) -->
+  <header class="top-bar" role="banner">
+    <div class="brand-area">
+      <span class="brand-badge" aria-hidden="true">CE</span>
+      <div>
+        <h1 class="brand-title">Conecta Empleo</h1>
+        <p class="brand-subtitle">Desarrollo profesional, oportunidades y competencias</p>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegación entre pantallas de segmentos">
+      <button type="button" class="nav-btn active" data-screen="screen-1" aria-pressed="true">
+        1. Universitarios y recién egresados
+      </button>
+      <button type="button" class="nav-btn" data-screen="screen-2" aria-pressed="false">
+        2. Profesionales con experiencia
+      </button>
+      <button type="button" class="nav-btn" data-screen="screen-3" aria-pressed="false">
+        3. Cambio de sector laboral
+      </button>
+    </nav>
+
+    <div class="accessibility-controls">
+      <button type="button" id="toggle-contrast" class="btn-outline" aria-pressed="false">
+        Alto contraste / Modo oscuro
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" role="main">
+    <!-- ===================================================================== -->
+    <!-- PANTALLA 1: UNIVERSITARIOS Y RECIÉN EGRESADOS                        -->
+    <!-- ===================================================================== -->
+    <section id="screen-1" class="screen active" aria-labelledby="title-s1">
+      <div class="screen-header">
+        <div>
+          <span class="tag">Segmento 1</span>
+          <h2 id="title-s1">Universitarios y recién egresados</h2>
+          <p class="muted">
+            Enfoque: claridad en el envío de CV, orientación de competencias académicas y comprensión de términos laborales.
+          </p>
+        </div>
+        <div class="color-legend" aria-label="Paleta 60-30-10">
+          <span>60% Plomo claro</span>
+          <span>30% Celeste</span>
+          <span>10% Negro</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Funcionalidad 1.1: Confirmación visible de envío de CV -->
+        <article class="card">
+          <div class="card-head">
+            <h3>1. Registro y confirmación de currículum</h3>
+            <span class="pill">Visibilidad del estado</span>
+          </div>
+          <p>
+            Evita enviar tu CV varias veces por duda: confirma de inmediato si quedó registrado en la plataforma.
+          </p>
+
+          <label for="cv-candidate-name" class="field-label">Nombre del postulante</label>
+          <input type="text" id="cv-candidate-name" class="input" value="Camila Paredes" />
+
+          <label for="cv-role-select" class="field-label">Convocatoria de interés</label>
+          <select id="cv-role-select" class="input">
+            <option value="Practicante de Análisis de Datos (Remoto)">Practicante de Análisis de Datos (Remoto)</option>
+            <option value="Asistente Junior de Operaciones">Asistente Junior de Operaciones</option>
+            <option value="Trainee de Experiencia de Usuario">Trainee de Experiencia de Usuario</option>
+          </select>
+
+          <div class="actions-row">
+            <button type="button" id="btn-send-cv" class="btn-primary">
+              Enviar currículum
+            </button>
+            <button type="button" id="btn-reset-cv" class="btn-secondary">
+              Limpiar estado
+            </button>
+          </div>
+
+          <div id="cv-status-box" class="status-box" role="status" aria-live="polite">
+            Estado actual: Aún no has enviado tu CV en esta sesión.
+          </div>
+        </article>
+
+        <!-- Funcionalidad 1.3: Palabras subrayadas interactivas (Glosario) -->
+        <article class="card">
+          <div class="card-head">
+            <h3>2. Convocatoria con glosario interactivo</h3>
+            <span class="pill">Divulgación progresiva</span>
+          </div>
+          <p class="offer-text">
+            Buscamos <button type="button" class="glossary-term" data-term="entry-level">Entry-level</button>
+            con manejo básico de <button type="button" class="glossary-term" data-term="kpi">KPIs</button>
+            y modalidad <button type="button" class="glossary-term" data-term="hibrida">híbrida</button>.
+            Salario: S/ 1,500 · Jornada: 30 hrs/sem · Cierre: 20/12/2026.
+          </p>
+
+          <div id="glossary-panel" class="glossary-box" aria-live="polite">
+            <strong>Glosario rápido:</strong> Haz clic en una palabra subrayada para ver su significado sencillo.
+          </div>
+
+          <div class="actions-row">
+            <button type="button" id="btn-save-s1-offer" class="btn-secondary">
+              Guardar convocatoria
+            </button>
+          </div>
+          <p id="s1-feedback" class="feedback-text" aria-live="polite"></p>
+        </article>
+      </div>
+
+      <!-- Funcionalidad 1.2 + IA Segmento 1: Recomendaciones académicas y Asistente IA -->
+      <article class="card mt-16">
+        <div class="card-head">
+          <div>
+            <h3>3. Marco de recomendaciones académicas + Asistente IA explicador</h3>
+            <span class="pill ai-pill">Simulación IA · Control del usuario activo</span>
+          </div>
+          <button type="button" id="toggle-ai-s1" class="btn-outline" aria-expanded="true">
+            Ocultar / Mostrar asistente IA
+          </button>
+        </div>
+
+        <div id="ai-s1-panel" class="ai-panel">
+          <div class="control-bar">
+            <label for="s1-interest-select" class="field-label inline-label">
+              Preferencia de área / búsqueda automática:
+            </label>
+            <select id="s1-interest-select" class="input input-sm">
+              <option value="datos">Análisis y reportes</option>
+              <option value="producto">Diseño y producto digital</option>
+              <option value="gestion">Gestión y coordinación</option>
+            </select>
+            <button type="button" id="btn-update-s1-rec" class="btn-primary">
+              Actualizar recomendaciones
+            </button>
+            <button type="button" id="btn-pause-ai-s1" class="btn-secondary" aria-pressed="false">
+              Pausar sugerencia automática IA
+            </button>
+          </div>
+
+          <div id="s1-recommendations-list" class="rec-grid" aria-live="polite"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PANTALLA 2: PROFESIONALES CON EXPERIENCIA                             -->
+    <!-- ===================================================================== -->
+    <section id="screen-2" class="screen" aria-labelledby="title-s2">
+      <div class="screen-header">
+        <div>
+          <span class="tag">Segmento 2</span>
+          <h2 id="title-s2">Profesionales con experiencia</h2>
+          <p class="muted">
+            Enfoque: filtrar por preferencias reales, validar requisitos indispensables antes de postular y comparar ofertas.
+          </p>
+        </div>
+        <div class="color-legend" aria-label="Paleta 60-30-10">
+          <span>60% Plomo claro</span>
+          <span>30% Celeste</span>
+          <span>10% Negro</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Funcionalidad 2.1: Filtro por preferencias + IA de afinidad -->
+        <article class="card">
+          <div class="card-head">
+            <h3>1. Búsqueda por preferencias y afinidad IA</h3>
+            <span class="pill">Clasificación múltiple</span>
+          </div>
+
+          <div class="filters-row">
+            <div>
+              <label for="filter-modality" class="field-label">Modalidad</label>
+              <select id="filter-modality" class="input">
+                <option value="todas">Todas</option>
+                <option value="Remoto">Remoto</option>
+                <option value="Híbrido">Híbrido</option>
+                <option value="Presencial">Presencial</option>
+              </select>
+            </div>
+            <div>
+              <label for="filter-salary" class="field-label">Salario mínimo (S/)</label>
+              <select id="filter-salary" class="input">
+                <option value="0">Cualquier monto</option>
+                <option value="4500">Desde S/ 4,500</option>
+                <option value="6500">Desde S/ 6,500</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ai-control-inline">
+            <label class="checkbox-label">
+              <input type="checkbox" id="ai-highlight-s2" checked />
+              Resaltar opción sugerida por IA (solo visual; tú decides)
+            </label>
+          </div>
+
+          <div id="s2-progress" class="progress-note" aria-live="polite"></div>
+          <div id="s2-offers-list" class="offers-stack" aria-live="polite"></div>
+        </article>
+
+        <!-- Funcionalidad 2.2: Checklist previo de requisitos indispensable -->
+        <article class="card">
+          <div class="card-head">
+            <h3>2. Checklist previo de requisitos indispensables</h3>
+            <span class="pill">Prevención de errores</span>
+          </div>
+          <p id="selected-offer-title" class="strong-text">
+            Oferta seleccionada: Analista Senior de Producto Digital
+          </p>
+
+          <ul id="req-checklist" class="checklist">
+            <li>
+              <label class="checkbox-label">
+                <input type="checkbox" class="req-check" checked />
+                <span>3+ años de experiencia comprobable en el rol</span>
+              </label>
+              <button type="button" class="link-btn toggle-detail">Ver detalle</button>
+              <p class="req-detail hidden">Aplica experiencia en liderazgo de iniciativas o mejora de procesos medibles.</p>
+            </li>
+            <li>
+              <label class="checkbox-label">
+                <input type="checkbox" class="req-check" checked />
+                <span>Nivel de inglés intermedio (B1) o superior</span>
+              </label>
+              <button type="button" class="link-btn toggle-detail">Ver detalle</button>
+              <p class="req-detail hidden">Requerido para documentación técnica o coordinación con equipos regionales.</p>
+            </li>
+            <li>
+              <label class="checkbox-label">
+                <input type="checkbox" class="req-check" />
+                <span>Certificación o portafolio actualizado en el área</span>
+              </label>
+              <button type="button" class="link-btn toggle-detail">Ver detalle</button>
+              <p class="req-detail hidden">Si aún no lo marcas, el sistema te avisa antes de iniciar la postulación.</p>
+            </li>
+          </ul>
+
+          <div id="checklist-warning" class="warning-box" aria-live="polite">
+            Falta marcar 1 requisito indispensable. Puedes revisar o continuar bajo tu responsabilidad.
+          </div>
+
+          <div class="actions-row">
+            <button type="button" id="btn-start-apply" class="btn-primary">
+              Iniciar postulación
+            </button>
+          </div>
+          <p id="s2-apply-feedback" class="feedback-text" aria-live="polite"></p>
+        </article>
+      </div>
+
+      <!-- Funcionalidad 2.3: Comparador de oportunidades guardadas en cuadros -->
+      <article class="card mt-16">
+        <div class="card-head">
+          <h3>3. Oportunidades guardadas — Comparador clave</h3>
+          <span class="pill">Reconocimiento antes que recuerdo</span>
+        </div>
+        <div id="compare-grid" class="compare-grid">
+          <div class="compare-card highlighted-ai">
+            <span class="ai-badge">Sugerida por IA (sin auto-selección)</span>
+            <h4>Analista Senior de Producto</h4>
+            <p><strong>Remuneración:</strong> S/ 7,200</p>
+            <p><strong>Modalidad:</strong> Híbrido (3 días casa / 2 oficina)</p>
+            <p><strong>Ubicación:</strong> San Isidro / Remoto</p>
+            <p><strong>Beneficios:</strong> EPS cubierta al 80%, bono anual</p>
+            <p><strong>Crecimiento:</strong> Línea directa a Product Lead</p>
+          </div>
+          <div class="compare-card">
+            <h4>Especialista en Operaciones</h4>
+            <p><strong>Remuneración:</strong> S/ 5,800</p>
+            <p><strong>Modalidad:</strong> Remoto</p>
+            <p><strong>Ubicación:</strong> Remoto (Perú)</p>
+            <p><strong>Beneficios:</strong> Capacitación pagada, vale alimentos</p>
+            <p><strong>Crecimiento:</strong> Gestión de equipos regionales</p>
+          </div>
+          <div class="compare-card">
+            <h4>Consultor de Mejora Continua</h4>
+            <p><strong>Remuneración:</strong> S/ 6,600</p>
+            <p><strong>Modalidad:</strong> Presencial</p>
+            <p><strong>Ubicación:</strong> Miraflores</p>
+            <p><strong>Beneficios:</strong> Seguro oncológico, flexibilidad horaria</p>
+            <p><strong>Crecimiento:</strong> Certificación interna y ascenso</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PANTALLA 3: PERSONAS INTERESADAS EN CAMBIAR DE SECTOR LABORAL         -->
+    <!-- ===================================================================== -->
+    <section id="screen-3" class="screen" aria-labelledby="title-s3">
+      <div class="screen-header">
+        <div>
+          <span class="tag">Segmento 3</span>
+          <h2 id="title-s3">Personas interesadas en cambiar de sector laboral</h2>
+          <p class="muted">
+            Enfoque: autocompletado sin fricción, exploración de sectores compatibles con control de IA y transparencia de datos.
+          </p>
+        </div>
+        <div class="color-legend" aria-label="Paleta 60-30-10">
+          <span>60% Plomo claro</span>
+          <span>30% Celeste</span>
+          <span>10% Negro</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Funcionalidad 3.1: Autocompletado de datos ya registrados -->
+        <article class="card">
+          <div class="card-head">
+            <h3>1. Registro ágil con autocompletado</h3>
+            <span class="pill">Prevención de errores</span>
+          </div>
+          <p>
+            Reutiliza tus datos ya guardados en la plataforma para evitar formularios largos o repetitivos.
+          </p>
+
+          <button type="button" id="btn-autofill-s3" class="btn-secondary mb-12">
+            Autocompletar datos ya registrados
+          </button>
+
+          <label for="s3-name" class="field-label">Nombre completo</label>
+          <input type="text" id="s3-name" class="input" placeholder="Ingresa o autocompleta..." />
+
+          <label for="s3-current-role" class="field-label">Experiencia actual</label>
+          <input type="text" id="s3-current-role" class="input" placeholder="Ej. Atención al cliente / Logística" />
+
+          <label for="s3-target-sector" class="field-label">Sector objetivo (editable)</label>
+          <input type="text" id="s3-target-sector" class="input" placeholder="Elige o escribe un sector" />
+
+          <div class="actions-row">
+            <button type="button" id="btn-save-s3-profile" class="btn-primary">
+              Guardar avance
+            </button>
+          </div>
+          <p id="s3-autofill-msg" class="feedback-text" aria-live="polite"></p>
+        </article>
+
+        <!-- Funcionalidad 3.2 + IA Segmento 3: Explorador de sectores compatibles -->
+        <article class="card">
+          <div class="card-head">
+            <h3>2. Explorador de sectores por habilidades (IA)</h3>
+            <span class="pill ai-pill">Control del usuario</span>
+          </div>
+
+          <label for="s3-skills-input" class="field-label">
+            Tus habilidades actuales (puedes editarlas o buscar libremente)
+          </label>
+          <input
+            type="text"
+            id="s3-skills-input"
+            class="input"
+            value="Resolución de problemas, comunicación con clientes, análisis de hojas de cálculo"
+          />
+
+          <div class="actions-row">
+            <button type="button" id="btn-suggest-sectors" class="btn-primary">
+              Sugerir sectores compatibles
+            </button>
+            <button type="button" id="btn-clear-ai-s3" class="btn-secondary">
+              Ignorar sugerencias IA y elegir libremente
+            </button>
+          </div>
+
+          <div id="s3-sector-results" class="sector-list" aria-live="polite"></div>
+        </article>
+      </div>
+
+      <!-- Funcionalidad 3.3: Seguimiento de postulaciones y privacidad de datos -->
+      <article class="card mt-16">
+        <div class="card-head">
+          <h3>3. Seguimiento de postulaciones y control de privacidad</h3>
+          <span class="pill">Transparencia y confianza</span>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h4>Estado de postulaciones</h4>
+            <div class="status-item">
+              <div>
+                <strong>Coordinador de Experiencia de Usuario (Sector Salud)</strong>
+                <p class="muted-sm">Actualizado hoy · Etapa: Entrevista técnica programada</p>
+              </div>
+              <span class="badge-state">En revisión</span>
+            </div>
+            <div class="status-item">
+              <div>
+                <strong>Analista de Procesos Digitales (Sector Banca)</strong>
+                <p class="muted-sm">Actualizado hace 2 días · Etapa: Validación de perfil</p>
+              </div>
+              <span class="badge-state">En proceso</span>
+            </div>
+          </div>
+
+          <div>
+            <h4>¿Quiénes pueden ver tu información?</h4>
+            <p class="muted-sm">
+              Tú decides qué datos se comparten al postular o explorar nuevos sectores:
+            </p>
+            <label class="checkbox-label">
+              <input type="checkbox" id="privacy-recruiters" checked />
+              <span>Reclutadores de ofertas a las que postulo expresamente</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="privacy-mentors" />
+              <span>Mentores verificados de orientación de cambio de sector</span>
+            </label>
+            <button type="button" id="btn-save-privacy" class="btn-secondary mt-8">
+              Guardar preferencias de privacidad
+            </button>
+            <p id="privacy-feedback" class="feedback-text" aria-live="polite"></p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
